@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+
+# Native projects: made by `npx expo prebuild` on every build, never committed
+android/
+ios/
+
+# Your local settings (see .env.example)
+.env
+.env.local
+
+# Signing material: it lives in the repository's secrets, never in the code
+*.jks
+*.keystore
+*.p12
+*.p8
+*.mobileprovision
+
+# Logs and editor files
+npm-debug.*
+yarn-error.*
+*.log
+.DS_Store
+.idea/
+.vscode/
