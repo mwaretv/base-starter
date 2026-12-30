@@ -1,5 +1,5 @@
 {
-  "name": "launch-starter-app",
+  "name": "base-starter-app",
   "version": "1.0.0",
   "private": true,
   "main": "index.ts",

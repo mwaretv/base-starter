@@ -1,17 +1,17 @@
 # Builds the Android app on every push, signed with your own key, and keeps the .apk and .aab
 # as the run's artifact.
 #
-# MwareTV Launch watches this repository: when a run on the branch you picked on Launch ends well,
-# Launch takes every .apk in the run's artifacts and tests it on real devices. With "Release only when
+# MwareTV Base watches this repository: when a run on the branch you picked on Base ends well,
+# Base takes every .apk in the run's artifacts and tests it on real devices. With "Release only when
 # device tests pass" on, the commit carries the "MwareTV device tests" check, and a release job
 # that requires that check waits for the tests.
 #
 # What it needs (see README.md, "Builds and signing"):
 #   repository variables  EXPO_PUBLIC_PACKAGE_ID, EXPO_PUBLIC_APP_NAME   (you set them)
 #   repository secrets    ANDROID_KEYSTORE_B64, ANDROID_STORE_PASSWORD,
-#                         ANDROID_STORE_KEY_ALIAS, ANDROID_STORE_KEY_PASSWORD   (Launch writes them)
+#                         ANDROID_STORE_KEY_ALIAS, ANDROID_STORE_KEY_PASSWORD   (Base writes them)
 #
-# MWARE_SERVICE_KEY (also written by Launch) is not used here: the app needs no key of its own.
+# MWARE_SERVICE_KEY (also written by Base) is not used here: the app needs no key of its own.
 
 name: Build Android
 
@@ -51,7 +51,7 @@ jobs:
           [ -n "$EXPO_PUBLIC_PACKAGE_ID" ] || missing+=("the repository variable EXPO_PUBLIC_PACKAGE_ID")
           [ -n "$EXPO_PUBLIC_APP_NAME" ] || missing+=("the repository variable EXPO_PUBLIC_APP_NAME")
           if [ "$HAS_KEYSTORE" != "true" ] || [ "$HAS_STORE_PASSWORD" != "true" ] || [ "$HAS_KEY_ALIAS" != "true" ] || [ "$HAS_KEY_PASSWORD" != "true" ]; then
-            missing+=("your Android signing key: add it on MwareTV Launch, Apps > Own apps > Signing keys")
+            missing+=("your Android signing key: add it on MwareTV Base, Apps > Own apps > Signing keys")
           fi
           [ -f package-lock.json ] || missing+=("package-lock.json: run npm install once and commit the file")
           if [ ${#missing[@]} -gt 0 ]; then
@@ -115,7 +115,7 @@ jobs:
           cp android/app/build/outputs/apk/release/app-release.apk "build-output/${EXPO_PUBLIC_PACKAGE_ID}-${ANDROID_VERSION_CODE}.apk"
           cp android/app/build/outputs/bundle/release/app-release.aab "build-output/${EXPO_PUBLIC_PACKAGE_ID}-${ANDROID_VERSION_CODE}.aab"
 
-      # Launch reads the .apk from here for its device tests; the .aab is the one for the store.
+      # Base reads the .apk from here for its device tests; the .aab is the one for the store.
       - name: Keep the build
         uses: actions/upload-artifact@v7
         with:

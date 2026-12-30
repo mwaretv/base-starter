@@ -21,8 +21,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     userInterfaceStyle: 'dark',
     backgroundColor: '#0E1630',
     android: {
-      // The app's store id. It is your app's package id on Launch; change it here if your own app
-      // and the app Launch builds for you are both published in the same store.
+      // The app's store id. It is your app's package id on Base; change it here if your own app
+      // and the app Base builds for you are both published in the same store.
       package: packageId,
       ...(versionCode ? { versionCode: Number(versionCode) } : {}),
     },

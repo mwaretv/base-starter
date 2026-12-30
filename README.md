@@ -1,6 +1,6 @@
-# Your MwareTV Launch app
+# Your MwareTV Base app
 
-A small, readable TypeScript app for Android and iOS that plays your MwareTV Launch catalogue. It is
+A small, readable TypeScript app for Android and iOS that plays your MwareTV Base catalogue. It is
 yours to change: start from it, keep what you need, and build your own app on top.
 
 What it does:
@@ -13,7 +13,7 @@ What it does:
   own controls and full screen.
 - **Sign out**.
 
-It reads the same published files and calls the same services as the apps MwareTV Launch builds for
+It reads the same published files and calls the same services as the apps MwareTV Base builds for
 you, so it needs nothing new on the server and shows exactly what your viewers can watch.
 
 ## Run it on your computer
@@ -39,13 +39,13 @@ the builds:
 
 | Name | What it is |
 | --- | --- |
-| `EXPO_PUBLIC_PACKAGE_ID` | The package id of your app on MwareTV Launch: **Apps > Design apps**, shown under the app's name (for example `com.yourcompany.launch`). The app reads your published app file by this id. It is also the app's store id (see `app.config.ts`). |
+| `EXPO_PUBLIC_PACKAGE_ID` | The package id of your app on MwareTV Base: **Apps > Design apps**, shown under the app's name (for example `com.yourcompany.base`). The app reads your published app file by this id. It is also the app's store id (see `app.config.ts`). |
 | `EXPO_PUBLIC_APP_NAME` | The name viewers see under the app icon. |
 
 These values are built into the app and are not secret. The app has no key of its own: everything
 it reads is either published for your apps or the signed-in viewer's own.
 
-Publish your app on Launch (Design apps) at least once before you run this app: until then there is
+Publish your app on Base (Design apps) at least once before you run this app: until then there is
 no app file to read, and the app says so.
 
 ## How it works
@@ -76,15 +76,15 @@ to try again. There is no made-up content anywhere: an empty catalogue shows as 
 artifact for 30 days. The `.aab` is the one you upload to the store; the `.apk` installs directly
 on a device.
 
-MwareTV Launch writes these **repository secrets** for you; you never type them into GitHub:
+MwareTV Base writes these **repository secrets** for you; you never type them into GitHub:
 
 | Secret | Where it comes from |
 | --- | --- |
-| `ANDROID_KEYSTORE_B64`, `ANDROID_STORE_PASSWORD`, `ANDROID_STORE_KEY_ALIAS`, `ANDROID_STORE_KEY_PASSWORD` | Your own Android signing key. Add it on Launch under **Apps > Own apps > Signing keys**; Launch seals it straight into this repository's secrets and keeps no copy. The build stops with a clear message until it is there. |
+| `ANDROID_KEYSTORE_B64`, `ANDROID_STORE_PASSWORD`, `ANDROID_STORE_KEY_ALIAS`, `ANDROID_STORE_KEY_PASSWORD` | Your own Android signing key. Add it on Base under **Apps > Own apps > Signing keys**; Base seals it straight into this repository's secrets and keeps no copy. The build stops with a clear message until it is there. |
 | `MWARE_SERVICE_KEY` | Your account's service key, written when the repository was connected. It reads your library through MwareTV's Content and Curation APIs (titles, bundles, lists). This app and its workflow do not use it; it is there for build steps of your own. Keep it in the secrets: never put it in the app's code or in an `EXPO_PUBLIC_` value, because everything in the app can be read by anyone who has the app. |
 | `ROKU_SIGNING_PASSWORD` | For a Roku app of your own; this app has none. |
 
-**Device tests.** When a run on the branch you picked on Launch ends well, Launch tests every `.apk`
+**Device tests.** When a run on the branch you picked on Base ends well, Base tests every `.apk`
 in the run's artifacts on real devices and shows the results under **Apps > Own apps**. With
 **Release only when device tests pass** on, the commit carries the **MwareTV device tests** check:
 make your release job require it, and it waits for the tests.
